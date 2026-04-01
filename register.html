@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANiWeb Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+        body{
+          font-family: Arial, sans-serif; 
+          background-color: #111; 
+          color: #fff; 
+          display: flex; 
+          justify-content: center; 
+          align-items: center; 
+          height: 100vh; 
+        }
+
+      .main-wrapper {
+        display: flex;
+        gap: 50px; 
+        align-items: center;
+      }
+        
+      .welcome-container {
+        background-color: #222;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        width: 300px;
+      }
+
+      .welcome-img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+
+
+      .toast {
+        visibility: hidden;
+        min-width: 300px;
+        background-color: black;
+        color: red;
+        border: 1px solid #444;
+        border-radius: 8px;
+        padding: 12px 16px;
+        position: fixed;
+        z-index: 999;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;            
+        align-items: center;
+        gap: 10px;
+        font-size: 1em;
+      }
+
+      .toast-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .toast.show {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+      }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="login-container">
+      <h2>Login to ANiWeb</h2>
+      <form action="login.php" method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="register.html">Register</a></p>
+    </div>
+
+    <div class="welcome-container">
+      <img src="icons/sasuke.jpg" alt="Anime" class="welcome-img">
+      <h2>Welcome to ANiWeb</h2>
+    </div>
+  </div>
+
+
+  <div id="toast" class="toast">
+    <img id="toastIcon" src="" alt="icon" style="width:32px; height:32px; border-radius:50px; vertical-align:middle; margin-right:8px;">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    function showToast(message, iconPath = '') 
+    {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMessage");
+
+      icon.src = iconPath;
+      icon.style.display = iconPath ? 'inline-block' : 'none';
+      text.innerText = message;
+
+      toast.className = "toast show";
+      setTimeout(() => {
+        toast.className = toast.className.replace("show", "");
+      }, 3000);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("error")) {
+      showToast(params.get("error"), "icons/hidan.png");
+    }
+  </script>
+</body>
+</html>

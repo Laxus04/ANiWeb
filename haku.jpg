@@ -1,0 +1,155 @@
+<?php 
+session_start();
+include("db_connect.php");
+include("account_icon.php");
+
+if ($_SESSION['role'] !== 'user') 
+{
+  die("Access denied");
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANiWeb Collection</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .gallery-title {
+      text-align: center;
+      font-size: 2em;
+      font-family: cursive;
+      margin-bottom: 20px;
+      color: #ff4c4c;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background-color: #222;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(255,255,255,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 10px;
+      text-align: center;
+      font-size: 1em;
+      color: #ccc;
+    }
+
+    .social-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 10px;
+    border-radius: 50px;
+    transition: transform 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery-container">
+    <h2 class="gallery-title">ANIME PIC COLLECTION</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="collection_uploads/sai.jpg" alt="Sai">
+        <div class="gallery-caption">Sai the Stone</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/konan.jpg" alt="Konan">
+        <div class="gallery-caption">Konan the Paper</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/haku.jpg" alt="Haku">
+        <div class="gallery-caption">Haku the Ice</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/knight.png" alt="Knight">
+        <div class="gallery-caption">Knight</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/leaf.jpg" alt="Leaf">
+        <div class="gallery-caption">Leaf</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/samurai.jpg" alt="Samurai">
+        <div class="gallery-caption">Samurai</div>
+      </div>
+      <div class="gallery-item">
+        <img src="collection_uploads/mist.jpg" alt="Mist">
+        <div class="gallery-caption">Mist</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="admin-register-prompt">
+      <p>
+        🍙🍙 <strong>Go Back To User Home!</strong> 🍙🍙 <br>
+        <a href="user_home.php" class="link-button">BACK!</a><br>
+        🍙🍙 <strong>Go Back To Login Page!</strong> 🍙🍙 <br>
+        <a href="login.html" class="link-button">LOGIN!</a><br>
+      </p>
+    </div>
+
+  <script>
+    function toggleAccountMenu() 
+    {
+      const menu = document.getElementById("accountMenu");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>© 2025 ANiWeb. All rights reserved.</p>
+      <p>@Contact to admin FRIEREN-CHAN, ANYA-CHAN, AND DOMO-KUN</p>
+      <div class="social-links">
+        <a href="https://frieren.com" target="_blank">
+          <img src="icons/frieren.png" alt="FRIEREN-CHAN" class="social-icon" >
+        </a>
+        <a href="https://anya.com" target="_blank">
+          <img src="icons/anya.png" alt="ANYA-CHAN" class="social-icon">
+        </a>
+        <a href="https://domo.com" target="_blank">
+          <img src="icons/domo.png" alt="DOMO-KUN" class="social-icon">
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

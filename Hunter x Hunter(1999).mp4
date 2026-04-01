@@ -1,0 +1,49 @@
+<?php
+session_start();
+include("db_connect.php");
+
+if ($_SESSION['role'] !== 'admin') 
+{
+  die("Access denied");
+}
+
+
+$title = $_POST['title'];
+$description = $_POST['description'] ?? '';
+$uploaded_by = $_SESSION['user_id'];
+
+// Handle file upload
+$target_dir = "uploads/";
+$filename = basename($_FILES["video"]["name"]);
+$target_file = $target_dir . $filename;
+
+// Validate file type
+$allowed_types = ['video/mp4'];
+$file_type = mime_content_type($_FILES["video"]["tmp_name"]);
+
+if (!in_array($file_type, $allowed_types)) 
+{
+  echo "Invalid file type. Only MP4 videos are allowed.";
+  exit();
+}
+
+// Move file and insert metadata
+if (move_uploaded_file($_FILES["video"]["tmp_name"], $target_file)) 
+{
+  $sql = "INSERT INTO videos (title, filename, description, uploaded_by) VALUES (?, ?, ?, ?)";
+  $stmt = $conn->prepare($sql);
+  $stmt->bind_param("sssi", $title, $filename, $description, $uploaded_by);
+
+  if ($stmt->execute()) 
+  {
+    header("Location: admin_dashboard.php?upload=success");
+    exit();
+  } else 
+  {
+    echo "Database error: " . $stmt->error;
+  }
+} else 
+{
+  echo "Error uploading video file.";
+}
+?>

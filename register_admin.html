@@ -1,0 +1,33 @@
+<?php
+session_start();
+include("db_connect.php");
+
+if (!isset($_SESSION['user_id'])) {
+  die("Access denied");
+}
+
+$video_id = $_POST['video_id'];
+$user_id = $_SESSION['user_id'];
+$rating = $_POST['rating'];
+
+// prevent duplicate rating
+$check = $conn->prepare("SELECT * FROM ratings WHERE video_id = ? AND user_id = ?");
+$check->bind_param("ii", $video_id, $user_id);
+$check->execute();
+$result = $check->get_result();
+
+if ($result->num_rows > 0) {
+  // Update existing rating
+  $update = $conn->prepare("UPDATE ratings SET rating = ? WHERE video_id = ? AND user_id = ?");
+  $update->bind_param("iii", $rating, $video_id, $user_id);
+  $update->execute();
+} else {
+  // Insert new rating
+  $insert = $conn->prepare("INSERT INTO ratings (video_id, user_id, rating) VALUES (?, ?, ?)");
+  $insert->bind_param("iii", $video_id, $user_id, $rating);
+  $insert->execute();
+}
+
+header("Location: user_home.php");
+exit();
+?>

@@ -1,0 +1,27 @@
+<?php
+session_start();
+include("db_connect.php");
+
+if ($_SESSION['role'] !== 'admin') 
+{
+  die("Access denied");
+}
+
+$id = $_POST['id'];
+$title = $_POST['title'];
+$description = $_POST['description'] ?? '';
+
+// Update query
+$sql = "UPDATE videos SET title = ?, description = ? WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("ssi", $title, $description, $id);
+
+if ($stmt->execute()) 
+{
+  header("Location: admin_dashboard.php?update=success");
+  exit();
+} else 
+{
+  echo "Error updating video: " . $stmt->error;
+}
+?>

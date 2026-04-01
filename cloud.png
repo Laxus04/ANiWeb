@@ -1,0 +1,42 @@
+<?php
+session_start();
+include("db_connect.php");
+
+// Ensure only admins can delete
+if ($_SESSION['role'] !== 'admin') {
+  die("Access denied");
+}
+
+$id = $_POST['id'];
+
+// Get filename before deleting
+$sql = "SELECT filename FROM videos WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows === 1) {
+  $video = $result->fetch_assoc();
+  $file_path = "uploads/" . $video['filename'];
+
+  // Delete file if it exists
+  if (file_exists($file_path)) {
+    unlink($file_path);
+  }
+
+  // Delete record from database
+  $delete_sql = "DELETE FROM videos WHERE id = ?";
+  $delete_stmt = $conn->prepare($delete_sql);
+  $delete_stmt->bind_param("i", $id);
+
+  if ($delete_stmt->execute()) {
+    header("Location: admin_dashboard.php?delete=success");
+    exit();
+  } else {
+    echo "Error deleting video: " . $delete_stmt->error;
+  }
+} else {
+  echo "Video not found.";
+}
+?>

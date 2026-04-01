@@ -1,0 +1,9 @@
+<?php
+$host = "localhost:3306";
+$user = "root";
+$pwd = "**password**";
+$db = "aniweb";
+
+$conn = mysqli_connect($host,$user,$pwd,$db) or
+	die(mysql_error());
+?>
